@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uni4R | Continuous-Time 4D Reconstruction and Tracking</title>
+  <meta name="description" content="Uni4R unifies continuous-time 4D reconstruction and point tracking through Optimal Transport and ODEs. NeurIPS 2026.">
+  <meta name="keywords" content="Uni4R, continuous-time 4D reconstruction, point tracking, Optimal Transport, ODE, Flow Matching, NeurIPS 2026">
+  <meta name="author" content="Liying Yang, Hao Mo, Jialun Liu, Chen Liu, Xinxing Yu, Chenhao Guan, Hui Ma, Xiao Cao, Ajian Liu, Yanyan Liang">
+  <meta name="theme-color" content="#6650a3">
+  <link rel="canonical" href="https://liyingCV.github.io/uni4r/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Uni4R: Continuous-Time 4D Reconstruction and Tracking">
+  <meta property="og:description" content="Marrying Optimal Transport and ODEs for Unified Continuous-Time 4D Reconstruction and Tracking. NeurIPS 2026.">
+  <meta property="og:url" content="https://liyingCV.github.io/uni4r/">
+  <meta property="og:image" content="https://liyingCV.github.io/uni4r/static/images/teaser.png">
+  <meta property="og:image:alt" content="Uni4R queries pointmaps at arbitrary timestamps using continuous velocity fields.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Uni4R | NeurIPS 2026">
+  <meta name="twitter:description" content="Unified continuous-time 4D reconstruction and point tracking through Optimal Transport and ODEs.">
+  <meta name="twitter:image" content="https://liyingCV.github.io/uni4r/static/images/teaser.png">
+  <meta name="citation_title" content="Marrying Optimal Transport and ODEs for Unified Continuous-Time 4D Reconstruction and Tracking">
+  <meta name="citation_author" content="Yang, Liying">
+  <meta name="citation_author" content="Mo, Hao">
+  <meta name="citation_author" content="Liu, Jialun">
+  <meta name="citation_author" content="Liu, Chen">
+  <meta name="citation_author" content="Yu, Xinxing">
+  <meta name="citation_author" content="Guan, Chenhao">
+  <meta name="citation_author" content="Ma, Hui">
+  <meta name="citation_author" content="Cao, Xiao">
+  <meta name="citation_author" content="Liu, Ajian">
+  <meta name="citation_author" content="Liang, Yanyan">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems">
+  <meta name="citation_pdf_url" content="https://liyingCV.github.io/uni4r/static/pdfs/uni4r.pdf">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <!-- Academic Project Page Template, adapted for Uni4R. See THIRD_PARTY_NOTICES.md. -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/uni4r.css">
+  <script defer src="static/js/uni4r.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Marrying Optimal Transport and ODEs for Unified Continuous-Time 4D Reconstruction and Tracking",
+    "name": "Uni4R",
+    "author": [
+      {"@type": "Person", "name": "Liying Yang"}, {"@type": "Person", "name": "Hao Mo"},
+      {"@type": "Person", "name": "Jialun Liu"}, {"@type": "Person", "name": "Chen Liu"},
+      {"@type": "Person", "name": "Xinxing Yu"}, {"@type": "Person", "name": "Chenhao Guan"},
+      {"@type": "Person", "name": "Hui Ma"}, {"@type": "Person", "name": "Xiao Cao"},
+      {"@type": "Person", "name": "Ajian Liu"}, {"@type": "Person", "name": "Yanyan Liang"}
+    ],
+    "datePublished": "2026",
+    "isPartOf": {"@type": "PublicationIssue", "name": "Advances in Neural Information Processing Systems"},
+    "url": "https://liyingCV.github.io/uni4r/",
+    "image": "https://liyingCV.github.io/uni4r/static/images/teaser.png",
+    "encoding": {"@type": "MediaObject", "contentUrl": "https://liyingCV.github.io/uni4r/static/pdfs/uni4r.pdf", "encodingFormat": "application/pdf"},
+    "keywords": ["4D reconstruction", "point tracking", "continuous time", "Optimal Transport", "ODE", "Flow Matching"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#main" aria-label="Uni4R home">Uni<span>4</span>R<span class="brand-dot"></span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a><a href="#continuous-time">Continuous time</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero publication-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop has-text-centered">
+          <!-- Official NeurIPS logo: https://neurips.cc/public/MediaKit -->
+          <p class="venue-label"><img src="static/images/neurips-logo.svg" alt="NeurIPS" title="NeurIPS 2026"></p>
+          <div class="project-name" aria-hidden="true">Uni<span>4</span>R</div>
+          <h1 class="title publication-title">Marrying Optimal Transport and ODEs for Unified<br class="desktop-break"> <span>Continuous-Time 4D Reconstruction and Tracking</span></h1>
+          <p class="hero-summary">A continuous velocity field. Unified reconstruction and tracking.<br>Query dynamics at <strong>any arbitrary timestamp.</strong></p>
+          <div class="publication-authors">
+            <span class="author-block"><a href="https://liyingCV.github.io/">Liying Yang</a><sup>1</sup>,</span>
+            <span class="author-block">Hao Mo<sup>1</sup>,</span>
+            <span class="author-block">Jialun Liu<sup>2*†</sup>,</span>
+            <span class="author-block">Chen Liu<sup>2</sup>,</span>
+            <span class="author-block">Xinxing Yu<sup>1</sup>,</span>
+            <span class="author-block">Chenhao Guan<sup>1</sup>,</span><br class="desktop-break">
+            <span class="author-block">Hui Ma<sup>3,4</sup>,</span>
+            <span class="author-block">Xiao Cao<sup>5</sup>,</span>
+            <span class="author-block">Ajian Liu<sup>6</sup>,</span>
+            <span class="author-block">Yanyan Liang<sup>1†</sup></span>
+          </div>
+          <div class="affiliations">
+            <p><sup>1</sup> School of Computer Science and Engineering, Macau University of Science and Technology</p>
+            <p><span><sup>2</sup> The University of Queensland</span><span><sup>3</sup> Great Bay University</span><span><sup>4</sup> Tsinghua University</span></p>
+            <p><span><sup>5</sup> National University of Singapore</span><span><sup>6</sup> Institute of Automation, Chinese Academy of Sciences</span></p>
+          </div>
+          <p class="author-notes"><sup>*</sup> Project Leader &nbsp; <sup>†</sup> Corresponding Authors</p>
+          <div class="publication-links">
+            <a class="button is-dark resource-button" href="static/pdfs/uni4r.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M8 13h8M8 17h6"/></svg>Paper</a>
+            <a class="button is-dark resource-button" href="https://arxiv.org/abs/2608.09613" target="_blank" rel="noopener"><span class="arxiv-icon" aria-hidden="true">χ</span>arXiv</a>
+            <button class="button resource-button resource-pending" type="button" disabled title="The code link will be added when available"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>Code <span class="button-note">Coming soon</span></button>
+            <a class="button resource-button resource-secondary" href="#continuous-time"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8"/></svg>Interactive results <span class="button-note">Preview</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser" aria-label="Research teaser">
+      <div class="container page-width">
+        <figure class="paper-figure teaser-figure">
+          <a href="static/images/teaser.png" target="_blank" rel="noopener" aria-label="Open the Uni4R concept figure at full resolution"><img src="static/images/teaser.png" width="1666" height="650" fetchpriority="high" alt="Figure 1. Uni4R reconstructs a moving train at integer and fractional timestamps. An OT-defined path on the anchor feature manifold guides a continuous velocity field, which is integrated with an ODE solver."></a>
+          <figcaption><strong>Continuous-time 4D reconstruction and point tracking.</strong> Uni4R learns continuous velocity fields through the synergy of Optimal Transport and ODEs, providing a kinematic prior that mutually benefits both tasks.</figcaption>
+        </figure>
+        <!-- MEDIA SLOT: Replace this whole block with a video element when the teaser is ready. -->
+        <div class="video-placeholder" id="teaser-video" aria-label="Video overview placeholder">
+          <div class="play-outline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></div>
+          <div><p class="placeholder-title">Video overview</p><p class="placeholder-description">Continuous-time reconstruction and point tracking in motion.</p></div>
+          <span class="status-tag">Video coming soon</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="container text-width">
+        <p class="section-label">Overview</p>
+        <h2 class="title is-3 section-title">From integer frames to continuous dynamics</h2>
+        <p class="section-intro">Uni4R unifies 4D reconstruction and point tracking by learning a <strong>continuous velocity field</strong>. Optimal Transport provides a kinematic inductive bias, while ODE integration recovers pointmaps at arbitrary timestamps.</p>
+        <div class="contribution-list">
+          <div><span class="contribution-number">01</span><p><strong>Continuous kinematic modeling.</strong> Query dynamics at integer and fractional timestamps within a unified reconstruction and tracking framework.</p></div>
+          <div><span class="contribution-number">02</span><p><strong>Flow Matching Guided Decoder.</strong> An OT-defined probability path on the anchor feature manifold provides a global velocity direction prior for continuous velocity prediction.</p></div>
+          <div><span class="contribution-number">03</span><p><strong>Integral-consistency training.</strong> Supervise the continuous velocity field end-to-end from integer-time pointmaps through ODE integration, without fractional ground-truth velocities.</p></div>
+          <div><span class="contribution-number">04</span><p><strong>Kinematics-aware evaluation.</strong> Evaluate temporal kinematics and spatial topology at both integer and fractional timestamps.</p></div>
+        </div>
+        <details class="abstract-details" open>
+          <summary>Abstract <span class="details-hint">From the paper</span></summary>
+          <div class="content abstract-copy" id="paper-abstract"><p>Existing unified 4D reconstruction and point tracking approaches typically rely on heuristic interpolations or just predict at integer timestamps, lacking kinematic coherence and failing to model dynamics at any arbitrary timestamp. In this paper, we propose Uni4R, a framework that unifies these tasks by learning continuous velocity fields through the synergy of Optimal Transport (OT) and Ordinary Differential Equation (ODE). Importantly, this continuous velocity field acts as a kinematic prior that mutually benefits both 4D reconstruction and point tracking. Specifically, we propose the Flow Matching Guided Decoder (FMGD). A global velocity branch first extracts anchor features that capture the global dynamic state of the sequence. Then, FMGD leverages Flow Matching (FM) theory to formulate a probability path defined by OT on the anchor feature manifold, instantiating it as FM-guided velocity features for velocity prediction. This establishes a robust kinematic inductive bias. Meanwhile, a point reconstruction branch provides geometric features. The local velocity prediction module then joint above features and time embeddings, to decode velocities at arbitrary timestamps. To overcome the absence of high-quality ground-truth velocities in fractional frames, we propose an integral-consistency training strategy. This strategy uses an ODE solver to integrate velocities to recover target pointmaps, enabling the model to be supervised end-to-end directly from integer timestamps. Experimental results demonstrate that Uni4R achieves SOTA performance in both 4D reconstruction and point tracking, and achieves SOTA in our new kinematics-aware benchmark at continuous time.</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section tinted-section" id="continuous-time">
+      <div class="container page-width">
+        <div class="section-heading"><p class="section-label">Beyond integer timestamps</p><h2 class="title is-3 section-title">Explore 4D dynamics in continuous time</h2><p class="section-intro">A shared time axis for input observations, reconstructed geometry, and point trajectories.</p></div>
+        <!-- INTERACTIVE SLOT: replace the viewer-placeholder with a Viser/Three.js iframe or viewer. -->
+        <div class="viewer-placeholder" role="region" aria-label="Interactive results placeholder; no result sequence is loaded">
+          <div class="viewer-bar"><span><span class="small-dot"></span> Continuous-time 4D viewer</span><span class="status-tag">Interactive results coming soon</span></div>
+          <div class="viewer-panels">
+            <div class="viewer-panel"><p class="panel-label">01 / Input video</p><svg class="placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="33" height="32" rx="4"/><path d="m43 27 12-8v26l-12-8"/></svg><p>Monocular frame sequence</p><span>Video placeholder</span></div>
+            <div class="viewer-panel"><p class="panel-label">02 / 4D reconstruction</p><svg class="placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="m32 8 23 13v25L32 59 9 46V21zM9 21l23 13 23-13M32 34v25M32 8v25"/></svg><p>Pointmaps at arbitrary timestamps</p><span>3D viewer placeholder</span></div>
+            <div class="viewer-panel"><p class="panel-label">03 / Point tracking</p><svg class="placeholder-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 44C17 44 16 18 30 18s13 26 26 8M8 53c14 0 13-25 26-25s10 16 22 11"/><circle cx="8" cy="44" r="3"/><circle cx="30" cy="18" r="3"/><circle cx="56" cy="26" r="3"/></svg><p>Continuous point trajectories</p><span>Trajectory viewer placeholder</span></div>
+          </div>
+          <div class="viewer-timeline" aria-hidden="true"><span>t = k</span><div class="timeline-track"><i></i><i></i><i></i><i></i><i></i><b></b></div><span>t = k + 1</span></div>
+          <p class="viewer-note">Viewer layout preview. Interactive sequences and time controls will be available with the results release.</p>
+        </div>
+        <div class="fractional-block">
+          <div class="fractional-copy"><p class="section-label">Fractional timestamps</p><h3>Preserving local geometric structures</h3><p>At fractional timestamps, Uni4R maintains geometric coherence in the dynamic components. The paper compares Uni4R with TraceAnything and a continuous modeling variant based on LVP and B-spline fitting.</p><p class="source-note">Figure 4 from the paper · Static result</p></div>
+          <figure class="paper-figure"><a href="static/images/fractional-comparison.png" target="_blank" rel="noopener" aria-label="Open the fractional-time comparison at full resolution"><img src="static/images/fractional-comparison.png" width="808" height="362" loading="lazy" alt="Figure 4. At fractional time T=0.7, TraceAnything and the LVP plus B-spline baseline distort bus windows and wheels, while Uni4R preserves the local geometry."></a></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container page-width">
+        <div class="section-heading"><p class="section-label">Method</p><h2 class="title is-3 section-title">Optimal Transport meets ODEs</h2><p class="section-intro">A kinematic inductive bias for learning continuous velocity fields from integer-time observations.</p></div>
+        <figure class="paper-figure method-figure"><a href="static/images/method.png" target="_blank" rel="noopener" aria-label="Open the Uni4R pipeline at full resolution"><img src="static/images/method.png" width="1658" height="491" loading="lazy" alt="Figure 2. Shared ViT encoding feeds the global velocity and point reconstruction branches. FM-guided velocity features, geometric features, and time embeddings condition local velocity prediction. Anchor-based ODE integration produces points at arbitrary times."></a><figcaption><strong>Uni4R pipeline.</strong> Visual encoding, the Flow Matching Guided Decoder (FMGD), and continuous 4D outputs. Click the figure to view it at full resolution.</figcaption></figure>
+        <div class="method-steps">
+          <article><span class="step-index">01 / Feature-space prior</span><h3>Flow Matching Guided Decoder</h3><p>A global velocity branch extracts anchor features. An OT-defined probability path on the anchor feature manifold produces FM-guided velocity features, while a point reconstruction branch provides geometric features.</p></article>
+          <article><span class="step-index">02 / Continuous dynamics</span><h3>Anchor-based ODE</h3><p>The Local Velocity Prediction (LVP) module combines the features with time embeddings to query velocities. An ODE solver integrates these velocities from integer-time anchors to recover points at arbitrary timestamps.</p></article>
+          <article><span class="step-index">03 / Integer-time supervision</span><h3>Integral-consistency training</h3><p>Velocities are integrated from an integer timestamp to the next. The resulting pointmaps are supervised by ground-truth pointmaps, allowing gradients to flow through the integration path.</p></article>
+        </div>
+        <div class="equation-box">
+          <p class="equation-label">Continuous 4D dynamics</p>
+          <math display="block" aria-label="P of k plus tau equals P of k plus the integral from k to k plus tau of V theta of C of t, d t"><mrow><mi>P</mi><mo>(</mo><mi>k</mi><mo>+</mo><mi>τ</mi><mo>)</mo><mo>=</mo><mi>P</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>+</mo><msubsup><mo>∫</mo><mi>k</mi><mrow><mi>k</mi><mo>+</mo><mi>τ</mi></mrow></msubsup><msub><mi>V</mi><mi>θ</mi></msub><mo>(</mo><mi>C</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>)</mo><mspace width="0.25em"/><mi mathvariant="normal">d</mi><mi>t</mi></mrow></math>
+          <p>For τ ∈ [0, 1), integration starts from the integer-time anchor P(k).</p>
+        </div>
+        <p class="method-note"><strong>Feature-space transport and 3D trajectories.</strong> The OT-defined path lies in the anchor feature space; it does not directly represent the 3D point trajectory. The 3D trajectory is obtained by integrating the predicted continuous velocity field.</p>
+      </div>
+    </section>
+
+    <section class="section tinted-section" id="results">
+      <div class="container page-width">
+        <div class="section-heading"><p class="section-label">Experiments</p><h2 class="title is-3 section-title">Reconstruction, tracking, and kinematic coherence</h2><p class="section-intro">Selected comparisons from Tables 1–4 of the paper. Each panel states its evaluation setting.</p></div>
+        <div class="results-tabs" aria-label="Evaluation results">
+          <button type="button" id="tab-tracking" class="result-tab active" data-panel="tracking">3D point tracking</button>
+          <button type="button" id="tab-reconstruction" class="result-tab" data-panel="reconstruction">4D reconstruction</button>
+          <button type="button" id="tab-kinematics" class="result-tab" data-panel="kinematics">Continuous-time kinematics</button>
+          <button type="button" id="tab-efficiency" class="result-tab" data-panel="efficiency">Efficiency</button>
+        </div>
+        <div class="result-panel" id="panel-tracking" data-result-panel="tracking">
+          <div class="result-panel-header"><h3>World-coordinate 3D point tracking</h3><p>APD<sub>3D</sub> ↑ on <strong>all points</strong>, after global median alignment. Higher is better.</p></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="3D tracking results; scroll horizontally on smaller screens"><table><caption>Selected results from Table 1: all-points APD<sub>3D</sub>.</caption><thead><tr><th scope="col">Method</th><th scope="col">Point Odyssey</th><th scope="col">Dynamic Replica</th><th scope="col">ADT</th><th scope="col">PStudio</th></tr></thead><tbody><tr><th scope="row">MonST3R</th><td>33.47</td><td>58.06</td><td>74.35</td><td>51.32</td></tr><tr><th scope="row">POMATO</th><td>49.73</td><td>68.36</td><td>57.10</td><td>64.91</td></tr><tr><th scope="row">St4RTrack</th><td>67.95</td><td>73.74</td><td>76.01</td><td>69.67</td></tr><tr><th scope="row">TraceAnything</th><td>67.58</td><td>73.09</td><td>74.72</td><td>70.34</td></tr><tr><th scope="row">V-DPM</th><td>81.27</td><td>75.32</td><td>85.72</td><td>78.76</td></tr><tr class="ours"><th scope="row">Uni4R <span>Ours</span></th><td><strong>81.59</strong></td><td><strong>76.05</strong></td><td><strong>86.55</strong></td><td><strong>79.43</strong></td></tr></tbody></table></div>
+          <p class="table-note">PO = Point Odyssey; DR = Dynamic Replica; ADT = Aerial Digital Twin; PStudio = Panoptic Studio. The full table, including dynamic-points evaluation, is in the paper.</p>
+        </div>
+        <div class="result-panel" id="panel-reconstruction" data-result-panel="reconstruction">
+          <div class="result-panel-header"><h3>World-coordinate 4D reconstruction</h3><p>APD ↑ and EPE ↓, after global median scaling.</p></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="4D reconstruction results"><table><caption>Selected feed-forward results from Table 2.</caption><thead><tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="2">Point Odyssey</th><th scope="colgroup" colspan="2">TUM-Dynamics</th></tr><tr><th scope="col">APD ↑</th><th scope="col">EPE ↓</th><th scope="col">APD ↑</th><th scope="col">EPE ↓</th></tr></thead><tbody><tr><th scope="row">DUSt3R</th><td>45.79</td><td>0.639</td><td>72.26</td><td>0.289</td></tr><tr><th scope="row">MonST3R</th><td>68.25</td><td>0.304</td><td>61.38</td><td>0.365</td></tr><tr><th scope="row">POMATO</th><td>66.50</td><td>0.385</td><td>49.80</td><td>0.509</td></tr><tr><th scope="row">St4RTrack</th><td>78.73</td><td>0.241</td><td>83.42</td><td>0.185</td></tr><tr><th scope="row">V-DPM</th><td>69.05</td><td>0.342</td><td>75.92</td><td>0.273</td></tr><tr class="ours"><th scope="row">Uni4R <span>Ours</span></th><td><strong>80.71</strong></td><td><strong>0.222</strong></td><td><strong>84.36</strong></td><td><strong>0.181</strong></td></tr></tbody></table></div>
+          <p class="table-note">The paper additionally reports global-alignment baselines. This panel shows a selection of the feed-forward comparisons.</p>
+        </div>
+        <div class="result-panel" id="panel-kinematics" data-result-panel="kinematics">
+          <div class="result-panel-header"><h3>Kinematic coherence in continuous time</h3><p>Evaluation at integer and fractional timestamps, after global median alignment.</p></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Continuous-time kinematic coherence results"><table><caption>Table 4, displaying APD<sub>3D</sub> and absolute deviations Δ from ground truth.</caption><thead><tr><th scope="col">Method</th><th scope="col">APD<sub>3D</sub> ↑</th><th scope="col">Δ MAM ↓</th><th scope="col">Δ ELV ↓</th><th scope="col">Δ VLPD ↓</th></tr></thead><tbody><tr><th scope="row">Baseline w/ B-Spline</th><td>75.04</td><td>8.94</td><td>0.0791</td><td>0.0271</td></tr><tr><th scope="row">Baseline w/ LVP + B-Spline</th><td>76.37</td><td>6.76</td><td>0.0673</td><td>0.0143</td></tr><tr><th scope="row">Baseline w/ LVP + ODE</th><td>76.89</td><td>6.65</td><td>0.0654</td><td>0.0112</td></tr><tr><th scope="row">TraceAnything</th><td>77.90</td><td>0.90</td><td>0.0237</td><td>0.0012</td></tr><tr class="ours"><th scope="row">Uni4R <span>Ours</span></th><td><strong>79.53</strong></td><td><strong>0.28</strong></td><td><strong>0.0121</strong></td><td><strong>0.0001</strong></td></tr></tbody></table></div>
+          <p class="table-note">Δ is the absolute deviation from the corresponding GT metric. MAM: Mean Acceleration Magnitude; ELV: Edge Length Variance; VLPD: Variance of Local Pairwise Distances. Agreement with GT is evaluated alongside tracking accuracy.</p>
+        </div>
+        <div class="result-panel" id="panel-efficiency" data-result-panel="efficiency">
+          <div class="result-panel-header"><h3>Inference efficiency</h3><p>80-frame input on the same H800 GPU. Uni4R uses 10 integration steps between adjacent integer frames.</p></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Inference time and memory results"><table><caption>Table 3: inference time and VRAM.</caption><thead><tr><th scope="col">Method</th><th scope="col">Time (s) ↓</th><th scope="col">VRAM (GB) ↓</th></tr></thead><tbody><tr><th scope="row">St4RTrack</th><td><strong>1.34</strong></td><td><strong>24.06</strong></td></tr><tr><th scope="row">TraceAnything</th><td>4.69</td><td>35.71</td></tr><tr><th scope="row">V-DPM</th><td>194.14</td><td>75.27</td></tr><tr class="ours"><th scope="row">Uni4R <span>Ours</span></th><td>1.57</td><td>43.67</td></tr></tbody></table></div>
+          <p class="table-note">Uni4R takes 1.57 s for the reported setting. Time and memory are reported together to make the efficiency trade-off explicit.</p>
+        </div>
+        <noscript><p class="table-note">JavaScript is disabled; all evaluation tables are shown below their headings.</p></noscript>
+        <a class="text-link" href="static/pdfs/uni4r.pdf#page=6" target="_blank" rel="noopener">Read the full evaluation in the paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="benchmark">
+      <div class="container page-width">
+        <div class="benchmark-layout">
+          <div><p class="section-label">Kinematics-aware benchmark</p><h2 class="title is-3 section-title">Evaluating between the frames</h2><p>Constructed from Kubric dynamic scenes, the benchmark provides dense ground truth for depth, masks, camera poses, and point trajectories at both integer and fractional timestamps.</p><p>Temporal kinematics and spatial topology are evaluated using MAM, ELV, VLPD, and APD, including absolute deviations from the ground-truth kinematic metrics.</p></div>
+          <dl class="benchmark-stats"><div><dt>Dynamic scenes</dt><dd>100</dd></div><div><dt>Integer timestamps / scene</dt><dd>24</dd></div><div><dt>Fractional timestamps / scene</dt><dd>230</dd></div></dl>
+        </div>
+        <figure class="paper-figure qualitative-figure"><a href="static/images/qualitative.png" target="_blank" rel="noopener" aria-label="Open the qualitative reconstruction and tracking comparison"><img src="static/images/qualitative.png" width="1666" height="1204" loading="lazy" alt="Figure 5. DAVIS tennis and train sequences compare input frames, St4RTrack, TraceAnything, V-DPM, and Uni4R, showing reconstructed geometry and point trajectories."></a><figcaption><strong>Qualitative reconstruction and point tracking on DAVIS.</strong> Figure 5 compares Uni4R with St4RTrack, TraceAnything, and V-DPM. These real-world qualitative examples are separate from the synthetic kinematics-aware benchmark.</figcaption></figure>
+        <details class="limitations"><summary>Limitations and future work</summary><div class="content"><p>The paper identifies three directions for further work: real-world continuous-time datasets, larger-scale training data covering more complex deformations and dynamics, and challenging scenes with severe ego-motion or complete loss of visual co-visibility. See Section 5 for the full discussion.</p></div></details>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="container text-width">
+        <div class="citation-heading"><div><p class="section-label">Citation</p><h2 class="title is-3 section-title">BibTeX</h2></div><button class="copy-button" id="copy-bibtex" type="button">Copy BibTeX</button></div>
+        <pre><code id="bibtex">@inproceedings{yang2026uni4r,
+  title     = {Marrying Optimal Transport and ODEs for Unified
+               Continuous-Time 4D Reconstruction and Tracking},
+  author    = {Yang, Liying and Mo, Hao and Liu, Jialun and Liu, Chen
+               and Yu, Xinxing and Guan, Chenhao and Ma, Hui
+               and Cao, Xiao and Liu, Ajian and Liang, Yanyan},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2026},
+  url       = {https://liyingCV.github.io/uni4r/}
+}</code></pre>
+        <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container page-width"><p class="footer-brand">Uni4R <span>·</span> NeurIPS 2026</p><p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io/" target="_blank" rel="noopener">Nerfies</a>.</p><p class="license-note">Website template: <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Paper and research figures retain their respective rights.</p></div></footer>
+</body>
+</html>
