@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4DSTAR | Autoregressive 4D Object Generation</title>
+  <meta name="description" content="4DSTAR: Spatial-Temporal State Propagation Autoregressive Model for 4D Object Generation. SIGGRAPH Asia 2026.">
+  <meta name="theme-color" content="#6250a1">
+  <link rel="canonical" href="https://liyingCV.github.io/4dstar/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="4DSTAR | Autoregressive 4D Object Generation">
+  <meta property="og:description" content="Generating spatial-temporal consistent 4D objects through autoregressive token prediction and historical state propagation. SIGGRAPH Asia 2026.">
+  <meta property="og:url" content="https://liyingCV.github.io/4dstar/">
+  <meta property="og:image" content="https://liyingCV.github.io/4dstar/static/images/overview-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="Spatial-Temporal State Propagation Autoregressive Model for 4D Object Generation">
+  <meta name="citation_author" content="Yang, Liying">
+  <meta name="citation_author" content="Liu, Jialun">
+  <meta name="citation_author" content="Hu, Jiakui">
+  <meta name="citation_author" content="Guan, Chenhao">
+  <meta name="citation_author" content="Cao, Xiao">
+  <meta name="citation_author" content="Huang, Haibin">
+  <meta name="citation_author" content="Zhang, Chi">
+  <meta name="citation_author" content="Liang, Yanyan">
+  <meta name="citation_author" content="Li, Xuelong">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="SIGGRAPH Asia 2026 Conference Papers">
+  <meta name="citation_doi" content="10.1145/3829340.3842185">
+  <meta name="citation_pdf_url" content="https://liyingCV.github.io/4dstar/static/pdfs/4dstar.pdf">
+  <link rel="icon" type="image/svg+xml" href="static/images/favicon.svg">
+  <!-- Academic Project Page Template, adapted from the Uni4R project page. -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/4dstar.css">
+  <script defer src="static/js/4dstar.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ScholarlyArticle","name":"4DSTAR","headline":"Spatial-Temporal State Propagation Autoregressive Model for 4D Object Generation","author":[{"@type":"Person","name":"Liying Yang"},{"@type":"Person","name":"Jialun Liu"},{"@type":"Person","name":"Jiakui Hu"},{"@type":"Person","name":"Chenhao Guan"},{"@type":"Person","name":"Xiao Cao"},{"@type":"Person","name":"Haibin Huang"},{"@type":"Person","name":"Chi Zhang"},{"@type":"Person","name":"Yanyan Liang"},{"@type":"Person","name":"Xuelong Li"}],"datePublished":"2026","isPartOf":{"@type":"CreativeWork","name":"SIGGRAPH Asia 2026 Conference Papers"},"identifier":"10.1145/3829340.3842185","url":"https://liyingCV.github.io/4dstar/","image":"https://liyingCV.github.io/4dstar/static/images/overview-poster.jpg"}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#main" aria-label="4DSTAR home"><span>4D</span>STAR</a>
+      <div class="nav-links"><a href="#video">Video</a><a href="#overview">Overview</a><a href="#generation">Generation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">BibTeX</a></div>
+    </div>
+  </nav>
+  <main id="main">
+    <header class="publication-header page-width">
+      <img class="conference-mark" src="static/images/siggraph-asia-2026.webp" width="600" height="232" alt="SIGGRAPH Asia 2026, Kuala Lumpur">
+      <div class="project-name" aria-hidden="true"><span>4D</span>STAR</div>
+      <h1>Spatial-Temporal State Propagation<br class="desktop-break"> Autoregressive Model for <span>4D Object Generation</span></h1>
+    </header>
+
+    <section class="video-section page-width" id="video" aria-label="4DSTAR overview video">
+      <div class="hero-video-shell">
+        <video id="overview-video" controls autoplay muted playsinline preload="metadata" poster="static/images/overview-poster.jpg" width="1920" height="1080" aria-label="4DSTAR promotional video: motivation, methods, and generation results">
+          <source src="static/videos/4dstar-overview.mp4" type="video/mp4">
+          Your browser does not support embedded video. <a href="static/videos/4dstar-overview.mp4">Download the video</a>.
+        </video>
+      </div>
+      <div class="video-caption"><span>Autoregressive 4D object generation with spatial-temporal consistency.</span><button type="button" class="text-button" id="sound-toggle" aria-pressed="false">Enable sound</button></div>
+      <div class="video-chapters" aria-label="Video chapters">
+        <span>Jump to</span><button type="button" data-seek="0">Overview</button><button type="button" data-seek="60">4D VQ-VAE</button><button type="button" data-seek="91">STAR</button><button type="button" data-seek="158">Comparisons</button><button type="button" data-seek="204">Text-guided generation</button>
+      </div>
+    </section>
+
+    <section class="publication-details page-width" aria-label="Authors and paper resources">
+      <div class="publication-authors">
+        <span><a href="https://liyingCV.github.io/">Liying Yang</a><sup>1</sup>,</span><span>Jialun Liu<sup>2*†</sup>,</span><span>Jiakui Hu<sup>3</sup>,</span><span>Chenhao Guan<sup>1</sup>,</span><span>Xiao Cao<sup>4</sup>,</span><br class="desktop-break">
+        <span>Haibin Huang<sup>2</sup>,</span><span>Chi Zhang<sup>2</sup>,</span><span>Yanyan Liang<sup>1†</sup>,</span><span>Xuelong Li<sup>2</sup></span>
+      </div>
+      <div class="affiliations"><p><sup>1</sup> SCSE, Macau University of Science and Technology</p><p><sup>2</sup> Institute of Artificial Intelligence (TeleAI), China Telecom</p><p><span><sup>3</sup> Peking University</span><span><sup>4</sup> National University of Singapore</span></p></div>
+      <p class="author-notes"><sup>*</sup> Project leader &nbsp; <sup>†</sup> Corresponding authors</p>
+      <div class="publication-links">
+        <a class="resource-button primary" href="static/pdfs/4dstar.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M8 13h8M8 17h6"/></svg>Paper</a>
+        <a class="resource-button" href="https://arxiv.org/abs/2602.18830" target="_blank" rel="noopener"><span class="arxiv-symbol" aria-hidden="true">χ</span>arXiv</a>
+        <a class="resource-button" href="https://doi.org/10.1145/3829340.3842185" target="_blank" rel="noopener">ACM</a>
+        <button class="resource-button pending" type="button" disabled>Code <span>Coming soon</span></button>
+        <a class="resource-button accent" href="#method">Explore the method</a>
+      </div>
+    </section>
+
+    <section class="section-block section-tint" id="overview">
+      <div class="page-width">
+        <p class="eyebrow">Overview</p>
+        <h2>Spatial-temporal consistent 4D object generation</h2>
+        <p class="section-lead">4DSTAR formulates 4D object generation as the prediction of discrete tokens. Historical spatial-temporal states guide generation at each timestep, and a 4D VQ-VAE decodes the tokens into temporally coherent dynamic 3D Gaussians.</p>
+        <div class="principles">
+          <article><h3>Timestep-based token groups</h3><p>STAR divides prediction tokens into groups based on timesteps. Each group contains all multi-view tokens for a specific timestep.</p></article>
+          <article><h3>Long-term state propagation</h3><p>The S-T Container dynamically aggregates and updates effective spatial-temporal state features from historical groups to guide the next group.</p></article>
+          <article><h3>Temporally coherent decoding</h3><p>The 4D VQ-VAE implicitly encodes 4D structure into discrete space and decodes tokens into dynamic 3D Gaussians without compression along the temporal axis.</p></article>
+        </div>
+        <details class="abstract-panel"><summary>Abstract <span>Read the paper’s abstract</span></summary><p>Generating high-quality 4D objects with spatial-temporal consistency is still formidable. Existing diffusion-based methods often struggle with spatial-temporal inconsistency, as they fail to leverage outputs from all previous timesteps to guide the generation at the current timestep. Therefore, we propose a Spatial-Temporal State Propagation AutoRegressive Model (4DSTAR), which generates 4D objects maintaining temporal-spatial consistency. 4DSTAR formulates the generation problem as the prediction of tokens that represent the 4D object. It consists of two key components: (1) The dynamic spatial-temporal state propagation autoregressive model (STAR) is proposed, which achieves spatial-temporal consistent generation. Unlike standard autoregressive models, STAR divides prediction tokens into groups based on timesteps. It models long-term dependencies by propagating spatial-temporal states from previous groups and utilizes these dependencies to guide generation at the next timestep. To this end, a spatial-temporal container is proposed, which dynamically updating the effective spatial-temporal state features from all historical groups, then updated features serve as conditional features to guide the prediction of the next token group. (2) The 4D VQ-VAE is proposed, which implicitly encodes the 4D structure into discrete space and decodes the tokens predicted by STAR into temporally coherent dynamic 3D Gaussians. Experiments demonstrate that 4DSTAR generates spatial-temporal consistent 4D objects, and achieves performance competitive with diffusion models.</p></details>
+      </div>
+    </section>
+
+    <section class="section-block page-width" id="generation">
+      <p class="eyebrow">Generation in motion</p>
+      <h2>One framework, diverse conditional inputs</h2>
+      <p class="section-lead">Beyond monocular video-to-4D generation, 4DSTAR supports text-guided 4D dynamics and static 3D asset creation without task-specific architectural modifications.</p>
+      <div class="tab-system showcase" data-tabs>
+        <div class="tab-bar" role="tablist" aria-label="Generation tasks">
+          <button id="tab-video4d" role="tab" aria-selected="true" aria-controls="panel-video4d">Video to 4D</button>
+          <button id="tab-text4d" role="tab" aria-selected="false" aria-controls="panel-text4d" tabindex="-1">Text + Video to 4D</button>
+          <button id="tab-image3d" role="tab" aria-selected="false" aria-controls="panel-image3d" tabindex="-1">Text + Image to 3D</button>
+        </div>
+        <div id="panel-video4d" role="tabpanel" aria-labelledby="tab-video4d" tabindex="0">
+          <video class="result-video" controls muted loop playsinline preload="metadata" poster="static/images/video-to-4d.jpg" width="1920" height="1080" aria-label="Video-to-4D comparison excerpt"><source src="static/videos/video-to-4d.mp4" type="video/mp4"></video>
+          <div class="showcase-caption"><h3>Video-to-4D object generation</h3><p>Qualitative comparisons from the demonstration video. 4DSTAR uses historical outputs to guide subsequent generation and maintain spatial-temporal consistency.</p></div>
+        </div>
+        <div id="panel-text4d" role="tabpanel" aria-labelledby="tab-text4d" tabindex="0" hidden>
+          <video class="result-video" controls muted loop playsinline preload="none" poster="static/images/text-video-to-4d.jpg" width="1920" height="1080" aria-label="Text and video conditioned 4D generation excerpt"><source src="static/videos/text-video-to-4d.mp4" type="video/mp4"></video>
+          <div class="showcase-caption"><h3>Text-guided 4D dynamics</h3><p>Text and video serve as prefill conditions. The generated 4D object captures the prompt’s appearance and motion while maintaining spatial-temporal consistency.</p></div>
+        </div>
+        <div id="panel-image3d" role="tabpanel" aria-labelledby="tab-image3d" tabindex="0" hidden>
+          <video class="result-video" controls muted loop playsinline preload="none" poster="static/images/text-image-to-3d.jpg" width="1920" height="1080" aria-label="Text and image conditioned static 3D generation excerpt"><source src="static/videos/text-image-to-3d.mp4" type="video/mp4"></video>
+          <div class="showcase-caption"><h3>Text-guided static 3D assets</h3><p>The same framework accommodates text and image conditions for static 3D generation. The rotating view here shows a static generated object.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block section-tint" id="method">
+      <div class="page-width">
+        <p class="eyebrow">Method</p>
+        <h2>Follow the data through 4DSTAR</h2>
+        <p class="section-lead">Two components connect discrete token prediction with dynamic 3D Gaussians. Play each sequence or select a step to explore the data flow.</p>
+        <div class="tab-system method-system" data-tabs>
+          <div class="tab-bar method-tabs" role="tablist" aria-label="Model components">
+            <button id="tab-vqvae" role="tab" aria-selected="true" aria-controls="panel-vqvae"><strong>4D VQ-VAE</strong><span>Encode and decode 4D structure</span></button>
+            <button id="tab-star" role="tab" aria-selected="false" aria-controls="panel-star" tabindex="-1"><strong>STAR</strong><span>Predict the next token group</span></button>
+          </div>
+          <div id="panel-vqvae" role="tabpanel" aria-labelledby="tab-vqvae" tabindex="0">
+            <div class="flow-deck" data-flow="vqvae">
+              <div class="flow-toolbar"><span class="flow-count">Step 1 of 4</span><div><button class="flow-play small-button" type="button">Play sequence</button><button class="flow-full text-button" type="button">Full diagram</button><a class="flow-expand text-button" href="static/method/step-01.webp" target="_blank" rel="noopener">Enlarge</a></div></div>
+              <div class="flow-stage"><img class="flow-frame active" src="static/method/step-01.webp" width="2001" height="1067" loading="lazy" alt="4D VQ-VAE: a spatial-temporal matrix of multi-view images"><img class="flow-frame" width="2001" height="1067" alt="" aria-hidden="true"></div>
+              <div class="flow-progress" aria-label="4D VQ-VAE steps"></div>
+              <div class="flow-description" aria-live="polite"><div><h3 class="flow-title">Spatial-temporal matrix</h3><p class="flow-copy">Represent a 4D object as multi-view images across timesteps, preserving the temporal axis.</p></div><div class="flow-arrows"><button class="flow-prev small-button" type="button" disabled>Previous</button><button class="flow-next small-button" type="button">Next</button></div></div>
+            </div>
+            <p class="method-note"><strong>Training:</strong> the UniTok encoder and codebook remain frozen; the Spatial-Temporal Decoder (STD) is trained to reconstruct temporally coherent dynamic 3D Gaussians.</p>
+          </div>
+          <div id="panel-star" role="tabpanel" aria-labelledby="tab-star" tabindex="0" hidden>
+            <div class="flow-deck" data-flow="star">
+              <div class="flow-toolbar"><span class="flow-count">Step 1 of 7</span><div><button class="flow-play small-button" type="button">Play sequence</button><button class="flow-full text-button" type="button">Full diagram</button><a class="flow-expand text-button" href="static/method/step-05.webp" target="_blank" rel="noopener">Enlarge</a></div></div>
+              <div class="flow-stage"><img class="flow-frame active" src="static/method/step-05.webp" width="2001" height="1072" loading="lazy" alt="STAR: text and video prefill conditions enter the transformer"><img class="flow-frame" width="2001" height="1072" alt="" aria-hidden="true"></div>
+              <div class="flow-progress" aria-label="STAR steps"></div>
+              <div class="flow-description" aria-live="polite"><div><h3 class="flow-title">Prefill conditions</h3><p class="flow-copy">Text and video features form the prefill token embeddings and are kept in the KV cache.</p></div><div class="flow-arrows"><button class="flow-prev small-button" type="button" disabled>Previous</button><button class="flow-next small-button" type="button">Next</button></div></div>
+            </div>
+            <p class="method-note"><strong>Training:</strong> the trained 4D VQ-VAE is frozen while STAR is optimized. The S-T Container aggregates historical prediction groups; it does not process prefill conditions.</p>
+            <details class="container-detail"><summary>Inside the S-T Container <span>How historical state is updated</span></summary>
+              <div class="flow-deck container-deck" data-flow="container">
+                <div class="flow-toolbar"><span class="flow-count">Step 1 of 3</span><div><button class="flow-play small-button" type="button">Play sequence</button><button class="flow-full text-button" type="button">Full diagram</button><a class="flow-expand text-button" href="static/method/step-12.webp" target="_blank" rel="noopener">Enlarge</a></div></div>
+                <div class="flow-stage"><img class="flow-frame active" src="static/method/step-12.webp" width="2000" height="627" loading="lazy" alt="S-T Container: DPC-KNN clustering and adaptive weighted fusion"><img class="flow-frame" width="2000" height="627" alt="" aria-hidden="true"></div>
+                <div class="flow-progress" aria-label="S-T Container steps"></div>
+                <div class="flow-description" aria-live="polite"><div><h3 class="flow-title">Cluster and merge</h3><p class="flow-copy">DPC-KNN groups historical token features with similar geometry and texture. MLP-predicted weights fuse features within each cluster.</p></div><div class="flow-arrows"><button class="flow-prev small-button" type="button" disabled>Previous</button><button class="flow-next small-button" type="button">Next</button></div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+        <noscript><p>Enable JavaScript to play the method sequences. <a href="static/method/step-04.webp">View the complete 4D VQ-VAE diagram</a> or <a href="static/method/step-11.webp">the complete STAR diagram</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section-block page-width" id="results">
+      <p class="eyebrow">Experiments</p>
+      <h2>Generation quality and temporal coherence</h2>
+      <p class="section-lead">Both 4D VQ-VAE and STAR are trained on 56K 4D objects from Objaverse and Objaverse-XL. The evaluations below reproduce the paper’s reported results.</p>
+      <div class="tab-system results-system" data-tabs>
+        <div class="tab-bar" role="tablist" aria-label="Quantitative evaluations">
+          <button id="tab-eval-generation" role="tab" aria-selected="true" aria-controls="panel-eval-generation">Video-to-4D generation</button>
+          <button id="tab-eval-reconstruction" role="tab" aria-selected="false" aria-controls="panel-eval-reconstruction" tabindex="-1">4D VQ-VAE reconstruction</button>
+          <button id="tab-eval-davis" role="tab" aria-selected="false" aria-controls="panel-eval-davis" tabindex="-1">Real-world DAVIS</button>
+        </div>
+        <div id="panel-eval-generation" class="result-panel" role="tabpanel" aria-labelledby="tab-eval-generation" tabindex="0">
+          <h3>Video-to-4D object generation</h3><p>100 test objects; metrics on 512 × 512 rendered views. 4DSTAR uses a neutral prompt without specific appearance or motion descriptions.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Video-to-4D generation results"><table><caption>Table 2 of the paper. ↑ Higher is better; ↓ lower is better.</caption><thead><tr><th scope="col">Method</th><th scope="col">CLIP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">FVD ↓</th><th scope="col">FID-VID ↓</th></tr></thead><tbody>
+            <tr><th scope="row">STAG4D</th><td>0.910</td><td>0.141</td><td>752.215</td><td>27.280</td></tr><tr><th scope="row">L4GM</th><td>0.926</td><td>0.132</td><td>515.430</td><td>20.125</td></tr><tr><th scope="row">SV4D 2.0</th><td>0.932</td><td>0.139</td><td>497.753</td><td>19.223</td></tr><tr><th scope="row">GVFDiffusion</th><td>0.931</td><td>0.138</td><td>528.336</td><td>19.064</td></tr><tr><th scope="row">SS4D</th><td>0.921</td><td>0.136</td><td>536.860</td><td>20.442</td></tr><tr class="ours"><th scope="row">4DSTAR <span>Ours</span></th><td>0.952</td><td>0.131</td><td>464.709</td><td>15.312</td></tr>
+          </tbody></table></div><p class="table-note">The test set contains 7 objects from Consistent4D and 93 from Objaverse-XL. Baselines use their official implementations and original semantic prompts, when available.</p>
+        </div>
+        <div id="panel-eval-reconstruction" class="result-panel" role="tabpanel" aria-labelledby="tab-eval-reconstruction" tabindex="0" hidden>
+          <h3>4D object reconstruction</h3><p>100 test objects. Eight multi-view images per timestep form the input matrix; four views are reserved as ground truth.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="4D VQ-VAE reconstruction results"><table><caption>Table 1 of the paper. ↑ Higher is better; ↓ lower is better.</caption><thead><tr><th scope="col">Method</th><th scope="col">CLIP ↑</th><th scope="col">LPIPS ↓</th><th scope="col">FVD ↓</th><th scope="col">FID-VID ↓</th></tr></thead><tbody><tr><th scope="row">VQ-VAE</th><td>0.938</td><td>0.067</td><td>326.570</td><td>13.447</td></tr><tr><th scope="row">UniTok</th><td>0.973</td><td>0.050</td><td>151.238</td><td>4.402</td></tr><tr class="ours"><th scope="row">4D VQ-VAE <span>Ours</span></th><td>0.973</td><td>0.048</td><td>133.372</td><td>4.175</td></tr></tbody></table></div><p class="table-note">VQ-VAE and UniTok reconstruct 2D view images; 4D VQ-VAE renders dynamic 3D Gaussians under the corresponding views.</p>
+        </div>
+        <div id="panel-eval-davis" class="result-panel" role="tabpanel" aria-labelledby="tab-eval-davis" tabindex="0" hidden>
+          <h3>Real-world out-of-distribution evaluation</h3><p>DAVIS videos with large motion. Generated 4D results are rendered from front, back, left, and right views.</p>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Real-world DAVIS results"><table><caption>Table 3 of the paper. Higher is better for all metrics.</caption><thead><tr><th scope="col">Method</th><th scope="col">CLIP ↑</th><th scope="col">Subject Consistency ↑</th><th scope="col">Motion Smoothness ↑</th></tr></thead><tbody><tr><th scope="row">SS4D</th><td>0.9088</td><td>0.9142</td><td>0.9812</td></tr><tr><th scope="row">SV4D 2.0</th><td>0.9359</td><td>0.8807</td><td>0.9792</td></tr><tr class="ours"><th scope="row">4DSTAR <span>Ours</span></th><td>0.9455</td><td>0.9217</td><td>0.9896</td></tr></tbody></table></div><p class="table-note">CLIP compares the input video with generated front views. VBench Subject Consistency and Motion Smoothness are averaged over all four views.</p>
+        </div>
+      </div>
+      <figure class="paper-figure comparison-figure"><a href="static/images/comparison.webp" target="_blank" rel="noopener" aria-label="Enlarge the video-to-4D qualitative comparison"><img src="static/images/comparison.webp" width="2000" height="1165" loading="lazy" alt="Comparison of 4DSTAR with STAG4D, L4GM, GVFDiffusion, SV4D 2.0, and SS4D across two novel views and three timesteps"></a><figcaption><strong>Video-to-4D qualitative comparison.</strong> Results are rendered under two novel views at three timesteps. 4DSTAR preserves spatial-temporal consistency and fine details.</figcaption></figure>
+      <div class="ablation-note"><div><p class="eyebrow">Historical state matters</p><h3>The effect of the S-T Container</h3><p>Removing the S-T Container degrades all four reported metrics. The ablation supports its role in aggregating historical context and preserving long-term dependencies.</p></div><div class="table-scroll"><table><caption>Selected ablation from Table 5.</caption><thead><tr><th scope="col">Configuration</th><th scope="col">FVD ↓</th><th scope="col">FID-VID ↓</th></tr></thead><tbody><tr><th scope="row">w/o S-T Container</th><td>883.946</td><td>37.066</td></tr><tr class="ours"><th scope="row">4DSTAR</th><td>464.709</td><td>15.312</td></tr></tbody></table></div></div>
+      <details class="limitations"><summary>Limitations and future work</summary><p>Acquiring native 4D data remains a challenge. The paper discusses scalable synthetic data, pretrained video/3D priors, and self-supervised learning from monocular videos as directions for reducing reliance on 4D data. Additional limitations and failure cases are discussed in the supplementary material.</p></details>
+    </section>
+
+    <section class="section-block section-tint" id="citation"><div class="page-width"><div class="citation-heading"><div><p class="eyebrow">Citation</p><h2>BibTeX</h2></div><button id="copy-bibtex" class="small-button" type="button">Copy BibTeX</button></div><pre><code id="bibtex">@inproceedings{yang2026_4dstar,
+  title     = {Spatial-Temporal State Propagation Autoregressive Model
+               for 4D Object Generation},
+  author    = {Yang, Liying and Liu, Jialun and Hu, Jiakui and Guan, Chenhao
+               and Cao, Xiao and Huang, Haibin and Zhang, Chi
+               and Liang, Yanyan and Li, Xuelong},
+  booktitle = {SIGGRAPH Asia 2026 Conference Papers},
+  year      = {2026},
+  publisher = {Association for Computing Machinery},
+  numpages  = {12},
+  doi       = {10.1145/3829340.3842185},
+  url       = {https://doi.org/10.1145/3829340.3842185}
+}</code></pre><p id="copy-status" class="sr-only" aria-live="polite"></p></div></section>
+  </main>
+  <footer class="site-footer"><div class="page-width"><p><strong>4DSTAR</strong> · SIGGRAPH Asia 2026</p><p>Built with the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, adapted from <a href="https://nerfies.github.io/">Nerfies</a>. Website template: <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p><p>Paper: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Research media retain their respective rights.</p></div></footer>
+</body>
+</html>
